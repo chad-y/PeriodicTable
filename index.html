@@ -65,34 +65,39 @@
     .screen { display: none; }
     .screen.active { display: block; }
 
-    /* Home */
-    .hero {
+    /* Loading */
+    .loading-body {
       text-align: center;
-      padding: 2.5rem 1.5rem 1.5rem;
+      padding: 4rem 2rem;
+      color: var(--text-secondary);
     }
-    .hero-icon {
-      font-size: 52px;
-      color: var(--green);
-      margin-bottom: 12px;
-      display: block;
+    .loading-body i { font-size: 36px; margin-bottom: 12px; display: block; color: var(--green); }
+    .loading-body p { font-size: 14px; }
+    .error-body {
+      text-align: center;
+      padding: 3rem 1.5rem;
     }
-    .hero h1 {
-      font-size: 26px;
-      font-weight: 500;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-    .hero p {
-      font-size: 14px;
+    .error-body i { font-size: 36px; margin-bottom: 12px; display: block; color: var(--red); }
+    .error-body h2 { font-size: 17px; font-weight: 500; margin-bottom: 8px; }
+    .error-body p { font-size: 13px; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6; }
+
+    /* Home */
+    .hero { text-align: center; padding: 2.5rem 1.5rem 1.5rem; }
+    .hero-icon { font-size: 52px; color: var(--green); margin-bottom: 12px; display: block; }
+    .hero h1 { font-size: 26px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+    .hero p { font-size: 14px; color: var(--text-secondary); }
+    .element-count {
+      display: inline-block;
+      font-size: 12px;
+      background: var(--bg-secondary);
+      border: 0.5px solid var(--border);
+      border-radius: 99px;
+      padding: 3px 12px;
+      margin-top: 8px;
       color: var(--text-secondary);
     }
 
-    .mode-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 0.5rem 1rem 1.5rem;
-    }
+    .mode-grid { display: flex; flex-direction: column; gap: 10px; padding: 0.5rem 1rem 1.5rem; }
     .mode-card {
       background: var(--bg);
       border: 0.5px solid var(--border);
@@ -108,10 +113,7 @@
       color: var(--text);
       font-family: var(--font);
     }
-    .mode-card:hover {
-      border-color: var(--border-hover);
-      background: var(--bg-secondary);
-    }
+    .mode-card:hover { border-color: var(--border-hover); background: var(--bg-secondary); }
     .mode-card:active { transform: scale(0.99); }
     .mode-icon { font-size: 22px; color: var(--text-secondary); flex-shrink: 0; }
     .mode-info { flex: 1; }
@@ -139,29 +141,12 @@
       flex-shrink: 0;
     }
     .back-btn:hover { color: var(--text); background: var(--bg-secondary); }
-
     .progress-wrap { flex: 1; }
-    .progress-bar-bg {
-      background: var(--bg-secondary);
-      border-radius: 99px;
-      height: 6px;
-      overflow: hidden;
-      margin-bottom: 4px;
-    }
-    .progress-bar-fill {
-      height: 6px;
-      border-radius: 99px;
-      background: var(--green);
-      transition: width 0.3s ease;
-    }
-    .progress-label {
-      font-size: 12px;
-      color: var(--text-secondary);
-      text-align: right;
-    }
+    .progress-bar-bg { background: var(--bg-secondary); border-radius: 99px; height: 6px; overflow: hidden; margin-bottom: 4px; }
+    .progress-bar-fill { height: 6px; border-radius: 99px; background: var(--green); transition: width 0.3s ease; }
+    .progress-label { font-size: 12px; color: var(--text-secondary); text-align: right; }
 
     .fc-body { padding: 1rem; }
-
     .card {
       background: var(--bg-secondary);
       border: 0.5px solid var(--border);
@@ -175,28 +160,12 @@
       justify-content: center;
       margin-bottom: 1rem;
     }
-    .card-label {
-      font-size: 12px;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 14px;
-    }
-    .card-main {
-      font-size: 60px;
-      font-weight: 500;
-      color: var(--text);
-      line-height: 1;
-    }
+    .card-label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+    .card-main { font-size: 60px; font-weight: 500; color: var(--text); line-height: 1; }
 
-    .answer-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .answer-row { display: flex; gap: 8px; margin-bottom: 10px; }
     .answer-input {
-      flex: 1;
-      height: 46px;
+      flex: 1; height: 46px;
       border-radius: var(--radius-md);
       border: 0.5px solid var(--border-hover);
       background: var(--bg);
@@ -246,10 +215,7 @@
     .feedback.wrong { background: var(--bg-error); color: var(--red-dark); display: flex; }
 
     /* Results */
-    .result-body {
-      text-align: center;
-      padding: 2.5rem 1.5rem 2rem;
-    }
+    .result-body { text-align: center; padding: 2.5rem 1.5rem 2rem; }
     .result-icon { font-size: 52px; color: var(--green); margin-bottom: 1rem; display: block; }
     .score-big { font-size: 56px; font-weight: 500; color: var(--text); line-height: 1; margin-bottom: 4px; }
     .score-label { font-size: 14px; color: var(--text-secondary); margin-bottom: 1.5rem; }
@@ -270,12 +236,33 @@
 <body>
 <div id="app">
 
+  <!-- Loading -->
+  <div id="screen-loading" class="screen active">
+    <div class="loading-body">
+      <i class="ti ti-loader-2" aria-hidden="true"></i>
+      <p>Loading elements...</p>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div id="screen-error" class="screen">
+    <div class="error-body">
+      <i class="ti ti-alert-circle" aria-hidden="true"></i>
+      <h2>Couldn't load elements</h2>
+      <p id="error-msg">Make sure <code>elements.csv</code> is in the same folder as this file in your GitHub repository.</p>
+      <button class="restart-btn" onclick="loadCSV()" style="width:100%">
+        <i class="ti ti-refresh" aria-hidden="true"></i> Try again
+      </button>
+    </div>
+  </div>
+
   <!-- Home -->
-  <div id="screen-home" class="screen active">
+  <div id="screen-home" class="screen">
     <div class="hero">
       <i class="ti ti-atom hero-icon" aria-hidden="true"></i>
       <h1>Element flashcards</h1>
       <p>Pick a study mode to get started</p>
+      <span class="element-count" id="element-count">118 elements loaded</span>
     </div>
     <div class="mode-grid">
       <button class="mode-card" onclick="startMode('symbol-to-name')">
@@ -357,34 +344,49 @@
 
 </div>
 <script>
-const ELEMENTS = [
-  ["H","Hydrogen"],["He","Helium"],["Li","Lithium"],["Be","Beryllium"],["B","Boron"],
-  ["C","Carbon"],["N","Nitrogen"],["O","Oxygen"],["F","Fluorine"],["Ne","Neon"],
-  ["Na","Sodium"],["Mg","Magnesium"],["Al","Aluminum"],["Si","Silicon"],["P","Phosphorus"],
-  ["S","Sulfur"],["Cl","Chlorine"],["Ar","Argon"],["K","Potassium"],["Ca","Calcium"],
-  ["Sc","Scandium"],["Ti","Titanium"],["V","Vanadium"],["Cr","Chromium"],["Mn","Manganese"],
-  ["Fe","Iron"],["Co","Cobalt"],["Ni","Nickel"],["Cu","Copper"],["Zn","Zinc"],
-  ["Ga","Gallium"],["Ge","Germanium"],["As","Arsenic"],["Se","Selenium"],["Br","Bromine"],
-  ["Kr","Krypton"],["Rb","Rubidium"],["Sr","Strontium"],["Y","Yttrium"],["Zr","Zirconium"],
-  ["Nb","Niobium"],["Mo","Molybdenum"],["Tc","Technetium"],["Ru","Ruthenium"],["Rh","Rhodium"],
-  ["Pd","Palladium"],["Ag","Silver"],["Cd","Cadmium"],["In","Indium"],["Sn","Tin"],
-  ["Sb","Antimony"],["Te","Tellurium"],["I","Iodine"],["Xe","Xenon"],["Cs","Cesium"],
-  ["Ba","Barium"],["La","Lanthanum"],["Ce","Cerium"],["Pr","Praseodymium"],["Nd","Neodymium"],
-  ["Pm","Promethium"],["Sm","Samarium"],["Eu","Europium"],["Gd","Gadolinium"],["Tb","Terbium"],
-  ["Dy","Dysprosium"],["Ho","Holmium"],["Er","Erbium"],["Tm","Thulium"],["Yb","Ytterbium"],
-  ["Lu","Lutetium"],["Hf","Hafnium"],["Ta","Tantalum"],["W","Tungsten"],["Re","Rhenium"],
-  ["Os","Osmium"],["Ir","Iridium"],["Pt","Platinum"],["Au","Gold"],["Hg","Mercury"],
-  ["Tl","Thallium"],["Pb","Lead"],["Bi","Bismuth"],["Po","Polonium"],["At","Astatine"],
-  ["Rn","Radon"],["Fr","Francium"],["Ra","Radium"],["Ac","Actinium"],["Th","Thorium"],
-  ["Pa","Protactinium"],["U","Uranium"],["Np","Neptunium"],["Pu","Plutonium"],["Am","Americium"],
-  ["Cm","Curium"],["Bk","Berkelium"],["Cf","Californium"],["Es","Einsteinium"],["Fm","Fermium"],
-  ["Md","Mendelevium"],["No","Nobelium"],["Lr","Lawrencium"],["Rf","Rutherfordium"],["Db","Dubnium"],
-  ["Sg","Seaborgium"],["Bh","Bohrium"],["Hs","Hassium"],["Mt","Meitnerium"],["Ds","Darmstadtium"],
-  ["Rg","Roentgenium"],["Cn","Copernicium"],["Nh","Nihonium"],["Fl","Flerovium"],["Mc","Moscovium"],
-  ["Lv","Livermorium"],["Ts","Tennessine"],["Og","Oganesson"]
-];
-
+let ELEMENTS = [];
 let deck = [], current = 0, score = 0, currentMode = 'symbol-to-name', answered = false;
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  const elements = [];
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
+    const comma = line.indexOf(',');
+    if (comma === -1) continue;
+    const symbol = line.substring(0, comma).trim();
+    const name = line.substring(comma + 1).trim();
+    if (symbol && name) elements.push([symbol, name]);
+  }
+  return elements;
+}
+
+function loadCSV() {
+  show('screen-loading');
+  fetch('elements.csv')
+    .then(r => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    })
+    .then(text => {
+      ELEMENTS = parseCSV(text);
+      if (ELEMENTS.length === 0) throw new Error('No elements found in CSV');
+      document.getElementById('element-count').textContent = ELEMENTS.length + ' elements loaded';
+      show('screen-home');
+    })
+    .catch(err => {
+      console.error(err);
+      document.getElementById('error-msg').textContent =
+        'Make sure elements.csv is in the same folder as index.html in your GitHub repository. (' + err.message + ')';
+      show('screen-error');
+    });
+}
 
 function shuffle(arr) {
   const a = [...arr];
@@ -393,11 +395,6 @@ function shuffle(arr) {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
-}
-
-function show(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
 }
 
 function goHome() { show('screen-home'); }
@@ -503,6 +500,8 @@ function showResults() {
 document.getElementById('answer-input').addEventListener('keydown', function(e) {
   if (e.key === 'Enter') { if (!answered) checkAnswer(); else nextCard(); }
 });
+
+loadCSV();
 </script>
 </body>
 </html>
