@@ -41,6 +41,96 @@
       }
     }
 
+    /* =============================================
+       CATEGORY COLOR MAP — easy to tweak!
+       Each category has: border color, badge bg, badge text
+       ============================================= */
+    :root {
+      --cat-alkali-border:        #D85A30;
+      --cat-alkali-bg:            #FAECE7;
+      --cat-alkali-text:          #4A1B0C;
+
+      --cat-alkaline-border:      #EF9F27;
+      --cat-alkaline-bg:          #FAEEDA;
+      --cat-alkaline-text:        #412402;
+
+      --cat-transition-border:    #378ADD;
+      --cat-transition-bg:        #E6F1FB;
+      --cat-transition-text:      #042C53;
+
+      --cat-post-border:          #1D9E75;
+      --cat-post-bg:              #E1F5EE;
+      --cat-post-text:            #04342C;
+
+      --cat-metalloid-border:     #7F77DD;
+      --cat-metalloid-bg:         #EEEDFE;
+      --cat-metalloid-text:       #26215C;
+
+      --cat-nonmetal-border:      #639922;
+      --cat-nonmetal-bg:          #EAF3DE;
+      --cat-nonmetal-text:        #173404;
+
+      --cat-halogen-border:       #BA7517;
+      --cat-halogen-bg:           #FAEEDA;
+      --cat-halogen-text:         #412402;
+
+      --cat-noble-border:         #D4537E;
+      --cat-noble-bg:             #FBEAF0;
+      --cat-noble-text:           #4B1528;
+
+      --cat-lanthanide-border:    #185FA5;
+      --cat-lanthanide-bg:        #E6F1FB;
+      --cat-lanthanide-text:      #042C53;
+
+      --cat-actinide-border:      #5F5E5A;
+      --cat-actinide-bg:          #F1EFE8;
+      --cat-actinide-text:        #2C2C2A;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --cat-alkali-border:        #F0997B;
+        --cat-alkali-bg:            #4A1B0C;
+        --cat-alkali-text:          #F5C4B3;
+
+        --cat-alkaline-border:      #EF9F27;
+        --cat-alkaline-bg:          #412402;
+        --cat-alkaline-text:        #FAC775;
+
+        --cat-transition-border:    #85B7EB;
+        --cat-transition-bg:        #042C53;
+        --cat-transition-text:      #B5D4F4;
+
+        --cat-post-border:          #5DCAA5;
+        --cat-post-bg:              #04342C;
+        --cat-post-text:            #9FE1CB;
+
+        --cat-metalloid-border:     #AFA9EC;
+        --cat-metalloid-bg:         #26215C;
+        --cat-metalloid-text:       #CECBF6;
+
+        --cat-nonmetal-border:      #97C459;
+        --cat-nonmetal-bg:          #173404;
+        --cat-nonmetal-text:        #C0DD97;
+
+        --cat-halogen-border:       #EF9F27;
+        --cat-halogen-bg:           #412402;
+        --cat-halogen-text:         #FAC775;
+
+        --cat-noble-border:         #ED93B1;
+        --cat-noble-bg:             #4B1528;
+        --cat-noble-text:           #F4C0D1;
+
+        --cat-lanthanide-border:    #85B7EB;
+        --cat-lanthanide-bg:        #0C447C;
+        --cat-lanthanide-text:      #B5D4F4;
+
+        --cat-actinide-border:      #B4B2A9;
+        --cat-actinide-bg:          #444441;
+        --cat-actinide-text:        #D3D1C7;
+      }
+    }
+
     body {
       font-family: var(--font);
       background: var(--bg-secondary);
@@ -65,7 +155,7 @@
     .screen { display: none; }
     .screen.active { display: block; }
 
-    /* Loading */
+    /* Loading / Error */
     .loading-body {
       text-align: center;
       padding: 4rem 2rem;
@@ -73,16 +163,13 @@
     }
     .loading-body i { font-size: 36px; margin-bottom: 12px; display: block; color: var(--green); }
     .loading-body p { font-size: 14px; }
-    .error-body {
-      text-align: center;
-      padding: 3rem 1.5rem;
-    }
+    .error-body { text-align: center; padding: 3rem 1.5rem; }
     .error-body i { font-size: 36px; margin-bottom: 12px; display: block; color: var(--red); }
     .error-body h2 { font-size: 17px; font-weight: 500; margin-bottom: 8px; }
     .error-body p { font-size: 13px; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6; }
 
     /* Home */
-    .hero { text-align: center; padding: 2.5rem 1.5rem 1.5rem; }
+    .hero { text-align: center; padding: 2.5rem 1.5rem 1rem; }
     .hero-icon { font-size: 52px; color: var(--green); margin-bottom: 12px; display: block; }
     .hero h1 { font-size: 26px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
     .hero p { font-size: 14px; color: var(--text-secondary); }
@@ -97,7 +184,28 @@
       color: var(--text-secondary);
     }
 
-    .mode-grid { display: flex; flex-direction: column; gap: 10px; padding: 0.5rem 1rem 1.5rem; }
+    /* Legend */
+    .legend {
+      margin: 0.75rem 1rem 0.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .mode-grid { display: flex; flex-direction: column; gap: 10px; padding: 0.75rem 1rem 1.5rem; }
     .mode-card {
       background: var(--bg);
       border: 0.5px solid var(--border);
@@ -147,21 +255,33 @@
     .progress-label { font-size: 12px; color: var(--text-secondary); text-align: right; }
 
     .fc-body { padding: 1rem; }
+
     .card {
       background: var(--bg-secondary);
-      border: 0.5px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 2.5rem 1.5rem;
+      padding: 2rem 1.5rem 1.5rem;
       text-align: center;
-      min-height: 190px;
+      min-height: 200px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       margin-bottom: 1rem;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
     }
     .card-label { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
-    .card-main { font-size: 60px; font-weight: 500; color: var(--text); line-height: 1; }
+    .card-main { font-size: 60px; font-weight: 500; color: var(--text); line-height: 1; margin-bottom: 14px; }
+
+    .category-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.03em;
+    }
 
     .answer-row { display: flex; gap: 8px; margin-bottom: 10px; }
     .answer-input {
@@ -249,7 +369,7 @@
     <div class="error-body">
       <i class="ti ti-alert-circle" aria-hidden="true"></i>
       <h2>Couldn't load elements</h2>
-      <p id="error-msg">Make sure <code>elements.csv</code> is in the same folder as this file in your GitHub repository.</p>
+      <p id="error-msg">Make sure elements.csv is in the same folder as index.html in your GitHub repository.</p>
       <button class="restart-btn" onclick="loadCSV()" style="width:100%">
         <i class="ti ti-refresh" aria-hidden="true"></i> Try again
       </button>
@@ -264,6 +384,7 @@
       <p>Pick a study mode to get started</p>
       <span class="element-count" id="element-count">118 elements loaded</span>
     </div>
+    <div class="legend" id="legend"></div>
     <div class="mode-grid">
       <button class="mode-card" onclick="startMode('symbol-to-name')">
         <i class="ti ti-eye mode-icon" aria-hidden="true"></i>
@@ -306,9 +427,10 @@
       </div>
     </div>
     <div class="fc-body">
-      <div class="card">
+      <div class="card" id="flashcard">
         <div class="card-label" id="card-label">What is the element name?</div>
         <div class="card-main" id="card-main">H</div>
+        <span class="category-badge" id="category-badge"></span>
       </div>
       <div class="answer-row">
         <input class="answer-input" id="answer-input" type="text"
@@ -344,164 +466,209 @@
 
 </div>
 <script>
-let ELEMENTS = [];
-let deck = [], current = 0, score = 0, currentMode = 'symbol-to-name', answered = false;
+  /* =============================================
+     CATEGORY STYLES — to change a color, edit
+     the matching CSS variables at the top of
+     the <style> block above. This table just
+     maps category names to those variable names.
+     ============================================= */
+  const CATEGORY_STYLES = {
+    'Alkali Metal':          { border: 'var(--cat-alkali-border)',      bg: 'var(--cat-alkali-bg)',      text: 'var(--cat-alkali-text)' },
+    'Alkaline Earth Metal':  { border: 'var(--cat-alkaline-border)',    bg: 'var(--cat-alkaline-bg)',    text: 'var(--cat-alkaline-text)' },
+    'Transition Metal':      { border: 'var(--cat-transition-border)',  bg: 'var(--cat-transition-bg)',  text: 'var(--cat-transition-text)' },
+    'Post-Transition Metal': { border: 'var(--cat-post-border)',        bg: 'var(--cat-post-bg)',        text: 'var(--cat-post-text)' },
+    'Metalloid':             { border: 'var(--cat-metalloid-border)',   bg: 'var(--cat-metalloid-bg)',   text: 'var(--cat-metalloid-text)' },
+    'Nonmetal':              { border: 'var(--cat-nonmetal-border)',    bg: 'var(--cat-nonmetal-bg)',    text: 'var(--cat-nonmetal-text)' },
+    'Halogen':               { border: 'var(--cat-halogen-border)',     bg: 'var(--cat-halogen-bg)',     text: 'var(--cat-halogen-text)' },
+    'Noble Gas':             { border: 'var(--cat-noble-border)',       bg: 'var(--cat-noble-bg)',       text: 'var(--cat-noble-text)' },
+    'Lanthanide':            { border: 'var(--cat-lanthanide-border)',  bg: 'var(--cat-lanthanide-bg)',  text: 'var(--cat-lanthanide-text)' },
+    'Actinide':              { border: 'var(--cat-actinide-border)',    bg: 'var(--cat-actinide-bg)',    text: 'var(--cat-actinide-text)' },
+  };
 
-function show(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-}
+  let ELEMENTS = [];
+  let deck = [], current = 0, score = 0, currentMode = 'symbol-to-name', answered = false;
 
-function parseCSV(text) {
-  const lines = text.trim().split('\n');
-  const elements = [];
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (!line) continue;
-    const comma = line.indexOf(',');
-    if (comma === -1) continue;
-    const symbol = line.substring(0, comma).trim();
-    const name = line.substring(comma + 1).trim();
-    if (symbol && name) elements.push([symbol, name]);
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
   }
-  return elements;
-}
 
-function loadCSV() {
-  show('screen-loading');
-  fetch('elements.csv')
-    .then(r => {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.text();
-    })
-    .then(text => {
-      ELEMENTS = parseCSV(text);
-      if (ELEMENTS.length === 0) throw new Error('No elements found in CSV');
-      document.getElementById('element-count').textContent = ELEMENTS.length + ' elements loaded';
-      show('screen-home');
-    })
-    .catch(err => {
-      console.error(err);
-      document.getElementById('error-msg').textContent =
-        'Make sure elements.csv is in the same folder as index.html in your GitHub repository. (' + err.message + ')';
-      show('screen-error');
+  function parseCSV(text) {
+    const lines = text.trim().split('\n');
+    const elements = [];
+    for (let i = 1; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line) continue;
+      const parts = line.split(',');
+      if (parts.length < 2) continue;
+      const symbol = parts[0].trim();
+      const name = parts[1].trim();
+      const category = parts.slice(2).join(',').trim() || 'Unknown';
+      if (symbol && name) elements.push({ symbol, name, category });
+    }
+    return elements;
+  }
+
+  function buildLegend() {
+    const seen = new Set();
+    const order = ['Alkali Metal','Alkaline Earth Metal','Transition Metal','Post-Transition Metal','Metalloid','Nonmetal','Halogen','Noble Gas','Lanthanide','Actinide'];
+    ELEMENTS.forEach(e => seen.add(e.category));
+    const cats = order.filter(c => seen.has(c));
+    const legend = document.getElementById('legend');
+    legend.innerHTML = cats.map(cat => {
+      const style = CATEGORY_STYLES[cat] || { border: '#888', bg: '#eee', text: '#333' };
+      return `<div class="legend-item">
+        <div class="legend-dot" style="background:${style.border}"></div>
+        <span>${cat}</span>
+      </div>`;
+    }).join('');
+  }
+
+  function loadCSV() {
+    show('screen-loading');
+    fetch('elements.csv')
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(text => {
+        ELEMENTS = parseCSV(text);
+        if (ELEMENTS.length === 0) throw new Error('No elements found in CSV');
+        document.getElementById('element-count').textContent = ELEMENTS.length + ' elements loaded';
+        buildLegend();
+        show('screen-home');
+      })
+      .catch(err => {
+        document.getElementById('error-msg').textContent =
+          'Make sure elements.csv is in the same folder as index.html in your GitHub repository. (' + err.message + ')';
+        show('screen-error');
+      });
+  }
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function applyCardColor(category) {
+    const card = document.getElementById('flashcard');
+    const badge = document.getElementById('category-badge');
+    const style = CATEGORY_STYLES[category] || { border: 'var(--border)', bg: 'var(--bg-secondary)', text: 'var(--text-secondary)' };
+    card.style.borderColor = style.border;
+    card.style.background = style.bg;
+    badge.textContent = category;
+    badge.style.background = style.border;
+    badge.style.color = '#fff';
+  }
+
+  function goHome() { show('screen-home'); }
+
+  function startMode(m) {
+    currentMode = m;
+    deck = shuffle(ELEMENTS).map(el => {
+      const dir = m === 'mixed' ? (Math.random() < 0.5 ? 'symbol-to-name' : 'name-to-symbol') : m;
+      return { ...el, dir };
     });
-}
-
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+    current = 0; score = 0;
+    show('screen-quiz');
+    loadCard();
   }
-  return a;
-}
 
-function goHome() { show('screen-home'); }
+  function restartSameMode() { startMode(currentMode); }
 
-function startMode(m) {
-  currentMode = m;
-  deck = shuffle(ELEMENTS).map(([sym, name]) => {
-    let dir = m === 'mixed' ? (Math.random() < 0.5 ? 'symbol-to-name' : 'name-to-symbol') : m;
-    return { sym, name, dir };
+  function loadCard() {
+    answered = false;
+    const input = document.getElementById('answer-input');
+    const feedback = document.getElementById('feedback');
+    const nextBtn = document.getElementById('next-btn');
+    const submitBtn = document.getElementById('submit-btn');
+
+    input.value = '';
+    input.className = 'answer-input';
+    feedback.className = 'feedback';
+    feedback.innerHTML = '';
+    nextBtn.style.display = 'none';
+    submitBtn.style.display = '';
+
+    const card = deck[current];
+    const total = deck.length;
+    document.getElementById('progress-fill').style.width = Math.round((current / total) * 100) + '%';
+    document.getElementById('progress-label').textContent = (current + 1) + ' of ' + total;
+
+    applyCardColor(card.category);
+
+    if (card.dir === 'symbol-to-name') {
+      document.getElementById('card-label').textContent = 'What is the element name?';
+      document.getElementById('card-main').textContent = card.symbol;
+      input.placeholder = 'Type the element name...';
+    } else {
+      document.getElementById('card-label').textContent = 'What is the symbol?';
+      document.getElementById('card-main').textContent = card.name;
+      input.placeholder = 'Type the symbol...';
+    }
+    setTimeout(() => input.focus(), 50);
+  }
+
+  function checkAnswer() {
+    if (answered) return;
+    const input = document.getElementById('answer-input');
+    const feedback = document.getElementById('feedback');
+    const nextBtn = document.getElementById('next-btn');
+    const submitBtn = document.getElementById('submit-btn');
+    const card = deck[current];
+    const userAns = input.value.trim();
+    if (!userAns) return;
+
+    const correct = card.dir === 'symbol-to-name' ? card.name : card.symbol;
+    const isCorrect = userAns.toLowerCase() === correct.toLowerCase();
+
+    answered = true;
+    submitBtn.style.display = 'none';
+    nextBtn.style.display = 'flex';
+
+    if (isCorrect) {
+      score++;
+      input.className = 'answer-input correct';
+      feedback.className = 'feedback correct';
+      feedback.innerHTML = '<i class="ti ti-circle-check" aria-hidden="true"></i> Correct!';
+    } else {
+      input.className = 'answer-input wrong';
+      feedback.className = 'feedback wrong';
+      feedback.innerHTML = '<i class="ti ti-circle-x" aria-hidden="true"></i> The answer is <strong>' + correct + '</strong>';
+    }
+
+    const isLast = current === deck.length - 1;
+    nextBtn.innerHTML = isLast
+      ? 'See results <i class="ti ti-trophy" aria-hidden="true"></i>'
+      : 'Next <i class="ti ti-arrow-right" aria-hidden="true"></i>';
+  }
+
+  function nextCard() {
+    current++;
+    if (current >= deck.length) showResults();
+    else loadCard();
+  }
+
+  function showResults() {
+    const total = deck.length;
+    const pct = Math.round((score / total) * 100);
+    document.getElementById('score-big').textContent = score + '/' + total;
+    document.getElementById('score-pct').textContent = pct + '%';
+    let msg = pct === 100 ? 'Perfect score! You crushed it!'
+      : pct >= 80 ? 'Great job! Almost there!'
+      : pct >= 60 ? 'Good effort! Keep practicing!'
+      : pct >= 40 ? "Keep going, you're getting it!"
+      : "Keep studying, you've got this!";
+    document.getElementById('score-msg').textContent = msg;
+    show('screen-result');
+  }
+
+  document.getElementById('answer-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') { if (!answered) checkAnswer(); else nextCard(); }
   });
-  current = 0; score = 0;
-  show('screen-quiz');
-  loadCard();
-}
 
-function restartSameMode() { startMode(currentMode); }
-
-function loadCard() {
-  answered = false;
-  const input = document.getElementById('answer-input');
-  const feedback = document.getElementById('feedback');
-  const nextBtn = document.getElementById('next-btn');
-  const submitBtn = document.getElementById('submit-btn');
-
-  input.value = '';
-  input.className = 'answer-input';
-  feedback.className = 'feedback';
-  feedback.innerHTML = '';
-  nextBtn.style.display = 'none';
-  submitBtn.style.display = '';
-
-  const card = deck[current];
-  const total = deck.length;
-  document.getElementById('progress-fill').style.width = Math.round((current / total) * 100) + '%';
-  document.getElementById('progress-label').textContent = (current + 1) + ' of ' + total;
-
-  if (card.dir === 'symbol-to-name') {
-    document.getElementById('card-label').textContent = 'What is the element name?';
-    document.getElementById('card-main').textContent = card.sym;
-    input.placeholder = 'Type the element name...';
-  } else {
-    document.getElementById('card-label').textContent = 'What is the symbol?';
-    document.getElementById('card-main').textContent = card.name;
-    input.placeholder = 'Type the symbol...';
-  }
-  setTimeout(() => input.focus(), 50);
-}
-
-function checkAnswer() {
-  if (answered) return;
-  const input = document.getElementById('answer-input');
-  const feedback = document.getElementById('feedback');
-  const nextBtn = document.getElementById('next-btn');
-  const submitBtn = document.getElementById('submit-btn');
-  const card = deck[current];
-  const userAns = input.value.trim();
-  if (!userAns) return;
-
-  const correct = card.dir === 'symbol-to-name' ? card.name : card.sym;
-  const isCorrect = userAns.toLowerCase() === correct.toLowerCase();
-
-  answered = true;
-  submitBtn.style.display = 'none';
-  nextBtn.style.display = 'flex';
-
-  if (isCorrect) {
-    score++;
-    input.className = 'answer-input correct';
-    feedback.className = 'feedback correct';
-    feedback.innerHTML = '<i class="ti ti-circle-check" aria-hidden="true"></i> Correct!';
-  } else {
-    input.className = 'answer-input wrong';
-    feedback.className = 'feedback wrong';
-    feedback.innerHTML = '<i class="ti ti-circle-x" aria-hidden="true"></i> The answer is <strong>' + correct + '</strong>';
-  }
-
-  const isLast = current === deck.length - 1;
-  nextBtn.innerHTML = isLast
-    ? 'See results <i class="ti ti-trophy" aria-hidden="true"></i>'
-    : 'Next <i class="ti ti-arrow-right" aria-hidden="true"></i>';
-}
-
-function nextCard() {
-  current++;
-  if (current >= deck.length) showResults();
-  else loadCard();
-}
-
-function showResults() {
-  const total = deck.length;
-  const pct = Math.round((score / total) * 100);
-  document.getElementById('score-big').textContent = score + '/' + total;
-  document.getElementById('score-pct').textContent = pct + '%';
-  let msg = pct === 100 ? 'Perfect score! You crushed it!'
-    : pct >= 80 ? 'Great job! Almost there!'
-    : pct >= 60 ? 'Good effort! Keep practicing!'
-    : pct >= 40 ? "Keep going, you're getting it!"
-    : "Keep studying, you've got this!";
-  document.getElementById('score-msg').textContent = msg;
-  show('screen-result');
-}
-
-document.getElementById('answer-input').addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') { if (!answered) checkAnswer(); else nextCard(); }
-});
-
-loadCSV();
+  loadCSV();
 </script>
 </body>
 </html>

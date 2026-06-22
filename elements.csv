@@ -1,119 +1,119 @@
-symbol,name
-H,Hydrogen
-He,Helium
-Li,Lithium
-Be,Beryllium
-B,Boron
-C,Carbon
-N,Nitrogen
-O,Oxygen
-F,Fluorine
-Ne,Neon
-Na,Sodium
-Mg,Magnesium
-Al,Aluminum
-Si,Silicon
-P,Phosphorus
-S,Sulfur
-Cl,Chlorine
-Ar,Argon
-K,Potassium
-Ca,Calcium
-Sc,Scandium
-Ti,Titanium
-V,Vanadium
-Cr,Chromium
-Mn,Manganese
-Fe,Iron
-Co,Cobalt
-Ni,Nickel
-Cu,Copper
-Zn,Zinc
-Ga,Gallium
-Ge,Germanium
-As,Arsenic
-Se,Selenium
-Br,Bromine
-Kr,Krypton
-Rb,Rubidium
-Sr,Strontium
-Y,Yttrium
-Zr,Zirconium
-Nb,Niobium
-Mo,Molybdenum
-Tc,Technetium
-Ru,Ruthenium
-Rh,Rhodium
-Pd,Palladium
-Ag,Silver
-Cd,Cadmium
-In,Indium
-Sn,Tin
-Sb,Antimony
-Te,Tellurium
-I,Iodine
-Xe,Xenon
-Cs,Cesium
-Ba,Barium
-La,Lanthanum
-Ce,Cerium
-Pr,Praseodymium
-Nd,Neodymium
-Pm,Promethium
-Sm,Samarium
-Eu,Europium
-Gd,Gadolinium
-Tb,Terbium
-Dy,Dysprosium
-Ho,Holmium
-Er,Erbium
-Tm,Thulium
-Yb,Ytterbium
-Lu,Lutetium
-Hf,Hafnium
-Ta,Tantalum
-W,Tungsten
-Re,Rhenium
-Os,Osmium
-Ir,Iridium
-Pt,Platinum
-Au,Gold
-Hg,Mercury
-Tl,Thallium
-Pb,Lead
-Bi,Bismuth
-Po,Polonium
-At,Astatine
-Rn,Radon
-Fr,Francium
-Ra,Radium
-Ac,Actinium
-Th,Thorium
-Pa,Protactinium
-U,Uranium
-Np,Neptunium
-Pu,Plutonium
-Am,Americium
-Cm,Curium
-Bk,Berkelium
-Cf,Californium
-Es,Einsteinium
-Fm,Fermium
-Md,Mendelevium
-No,Nobelium
-Lr,Lawrencium
-Rf,Rutherfordium
-Db,Dubnium
-Sg,Seaborgium
-Bh,Bohrium
-Hs,Hassium
-Mt,Meitnerium
-Ds,Darmstadtium
-Rg,Roentgenium
-Cn,Copernicium
-Nh,Nihonium
-Fl,Flerovium
-Mc,Moscovium
-Lv,Livermorium
-Ts,Tennessine
-Og,Oganesson
+symbol,name,category
+H,Hydrogen,Nonmetal
+He,Helium,Noble Gas
+Li,Lithium,Alkali Metal
+Be,Beryllium,Alkaline Earth Metal
+B,Boron,Metalloid
+C,Carbon,Nonmetal
+N,Nitrogen,Nonmetal
+O,Oxygen,Nonmetal
+F,Fluorine,Halogen
+Ne,Neon,Noble Gas
+Na,Sodium,Alkali Metal
+Mg,Magnesium,Alkaline Earth Metal
+Al,Aluminum,Post-Transition Metal
+Si,Silicon,Metalloid
+P,Phosphorus,Nonmetal
+S,Sulfur,Nonmetal
+Cl,Chlorine,Halogen
+Ar,Argon,Noble Gas
+K,Potassium,Alkali Metal
+Ca,Calcium,Alkaline Earth Metal
+Sc,Scandium,Transition Metal
+Ti,Titanium,Transition Metal
+V,Vanadium,Transition Metal
+Cr,Chromium,Transition Metal
+Mn,Manganese,Transition Metal
+Fe,Iron,Transition Metal
+Co,Cobalt,Transition Metal
+Ni,Nickel,Transition Metal
+Cu,Copper,Transition Metal
+Zn,Zinc,Transition Metal
+Ga,Gallium,Post-Transition Metal
+Ge,Germanium,Metalloid
+As,Arsenic,Metalloid
+Se,Selenium,Nonmetal
+Br,Bromine,Halogen
+Kr,Krypton,Noble Gas
+Rb,Rubidium,Alkali Metal
+Sr,Strontium,Alkaline Earth Metal
+Y,Yttrium,Transition Metal
+Zr,Zirconium,Transition Metal
+Nb,Niobium,Transition Metal
+Mo,Molybdenum,Transition Metal
+Tc,Technetium,Transition Metal
+Ru,Ruthenium,Transition Metal
+Rh,Rhodium,Transition Metal
+Pd,Palladium,Transition Metal
+Ag,Silver,Transition Metal
+Cd,Cadmium,Transition Metal
+In,Indium,Post-Transition Metal
+Sn,Tin,Post-Transition Metal
+Sb,Antimony,Metalloid
+Te,Tellurium,Metalloid
+I,Iodine,Halogen
+Xe,Xenon,Noble Gas
+Cs,Cesium,Alkali Metal
+Ba,Barium,Alkaline Earth Metal
+La,Lanthanum,Lanthanide
+Ce,Cerium,Lanthanide
+Pr,Praseodymium,Lanthanide
+Nd,Neodymium,Lanthanide
+Pm,Promethium,Lanthanide
+Sm,Samarium,Lanthanide
+Eu,Europium,Lanthanide
+Gd,Gadolinium,Lanthanide
+Tb,Terbium,Lanthanide
+Dy,Dysprosium,Lanthanide
+Ho,Holmium,Lanthanide
+Er,Erbium,Lanthanide
+Tm,Thulium,Lanthanide
+Yb,Ytterbium,Lanthanide
+Lu,Lutetium,Lanthanide
+Hf,Hafnium,Transition Metal
+Ta,Tantalum,Transition Metal
+W,Tungsten,Transition Metal
+Re,Rhenium,Transition Metal
+Os,Osmium,Transition Metal
+Ir,Iridium,Transition Metal
+Pt,Platinum,Transition Metal
+Au,Gold,Transition Metal
+Hg,Mercury,Transition Metal
+Tl,Thallium,Post-Transition Metal
+Pb,Lead,Post-Transition Metal
+Bi,Bismuth,Post-Transition Metal
+Po,Polonium,Post-Transition Metal
+At,Astatine,Halogen
+Rn,Radon,Noble Gas
+Fr,Francium,Alkali Metal
+Ra,Radium,Alkaline Earth Metal
+Ac,Actinium,Actinide
+Th,Thorium,Actinide
+Pa,Protactinium,Actinide
+U,Uranium,Actinide
+Np,Neptunium,Actinide
+Pu,Plutonium,Actinide
+Am,Americium,Actinide
+Cm,Curium,Actinide
+Bk,Berkelium,Actinide
+Cf,Californium,Actinide
+Es,Einsteinium,Actinide
+Fm,Fermium,Actinide
+Md,Mendelevium,Actinide
+No,Nobelium,Actinide
+Lr,Lawrencium,Actinide
+Rf,Rutherfordium,Transition Metal
+Db,Dubnium,Transition Metal
+Sg,Seaborgium,Transition Metal
+Bh,Bohrium,Transition Metal
+Hs,Hassium,Transition Metal
+Mt,Meitnerium,Transition Metal
+Ds,Darmstadtium,Transition Metal
+Rg,Roentgenium,Transition Metal
+Cn,Copernicium,Transition Metal
+Nh,Nihonium,Post-Transition Metal
+Fl,Flerovium,Post-Transition Metal
+Mc,Moscovium,Post-Transition Metal
+Lv,Livermorium,Post-Transition Metal
+Ts,Tennessine,Halogen
+Og,Oganesson,Noble Gas
