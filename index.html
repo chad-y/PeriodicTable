@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Element Flashcards</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f5f5f3;
+      --bg-success: #E1F5EE;
+      --bg-error: #FCEBEB;
+      --text: #1a1a18;
+      --text-secondary: #6b6b66;
+      --border: rgba(0,0,0,0.15);
+      --border-hover: rgba(0,0,0,0.3);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --green: #1D9E75;
+      --green-dark: #085041;
+      --red: #E24B4A;
+      --red-dark: #501313;
+      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1a;
+        --bg-secondary: #2a2a28;
+        --bg-success: #04342C;
+        --bg-error: #2d1010;
+        --text: #f0f0ec;
+        --text-secondary: #9a9a94;
+        --border: rgba(255,255,255,0.15);
+        --border-hover: rgba(255,255,255,0.3);
+        --green-dark: #9FE1CB;
+        --red-dark: #F7C1C1;
+      }
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg-secondary);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    #app {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg);
+      border-radius: var(--radius-lg);
+      border: 0.5px solid var(--border);
+      overflow: hidden;
+      min-height: 520px;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* Home */
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1.5rem 1.5rem;
+    }
+    .hero-icon {
+      font-size: 52px;
+      color: var(--green);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .hero p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .mode-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0.5rem 1rem 1.5rem;
+    }
+    .mode-card {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.15s, background 0.15s;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+      font-family: var(--font);
+    }
+    .mode-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-secondary);
+    }
+    .mode-card:active { transform: scale(0.99); }
+    .mode-icon { font-size: 22px; color: var(--text-secondary); flex-shrink: 0; }
+    .mode-info { flex: 1; }
+    .mode-title { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+    .mode-desc { font-size: 13px; color: var(--text-secondary); }
+    .mode-arrow { color: var(--text-secondary); font-size: 16px; }
+
+    /* Quiz */
+    .quiz-header {
+      padding: 1rem 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 20px;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .back-btn:hover { color: var(--text); background: var(--bg-secondary); }
+
+    .progress-wrap { flex: 1; }
+    .progress-bar-bg {
+      background: var(--bg-secondary);
+      border-radius: 99px;
+      height: 6px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .progress-bar-fill {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--green);
+      transition: width 0.3s ease;
+    }
+    .progress-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    .fc-body { padding: 1rem; }
+
+    .card {
+      background: var(--bg-secondary);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .card-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    .card-main {
+      font-size: 60px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .answer-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .answer-input {
+      flex: 1;
+      height: 46px;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--border-hover);
+      background: var(--bg);
+      color: var(--text);
+      padding: 0 14px;
+      font-size: 16px;
+      font-family: var(--font);
+      outline: none;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+    .answer-input:focus { box-shadow: 0 0 0 2px var(--green); border-color: transparent; }
+    .answer-input.correct { border-color: var(--green); background: var(--bg-success); color: var(--green-dark); }
+    .answer-input.wrong { border-color: var(--red); background: var(--bg-error); color: var(--red-dark); }
+
+    .submit-btn, .next-btn, .restart-btn {
+      height: 46px;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--border-hover);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      font-family: var(--font);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .submit-btn { padding: 0 18px; flex-shrink: 0; }
+    .next-btn, .restart-btn { width: 100%; }
+    .submit-btn:hover, .next-btn:hover, .restart-btn:hover { background: var(--bg-secondary); }
+    .submit-btn:active, .next-btn:active, .restart-btn:active { transform: scale(0.98); }
+    .next-btn { display: none; margin-top: 10px; }
+
+    .feedback {
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 14px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+    }
+    .feedback.correct { background: var(--bg-success); color: var(--green-dark); display: flex; }
+    .feedback.wrong { background: var(--bg-error); color: var(--red-dark); display: flex; }
+
+    /* Results */
+    .result-body {
+      text-align: center;
+      padding: 2.5rem 1.5rem 2rem;
+    }
+    .result-icon { font-size: 52px; color: var(--green); margin-bottom: 1rem; display: block; }
+    .score-big { font-size: 56px; font-weight: 500; color: var(--text); line-height: 1; margin-bottom: 4px; }
+    .score-label { font-size: 14px; color: var(--text-secondary); margin-bottom: 1.5rem; }
+    .score-pct {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: 500;
+      background: var(--bg-success);
+      color: var(--green-dark);
+      border-radius: 99px;
+      padding: 4px 14px;
+      margin-bottom: 1rem;
+    }
+    .score-msg { font-size: 16px; color: var(--text); margin-bottom: 2rem; }
+    .result-actions { display: flex; flex-direction: column; gap: 10px; }
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <!-- Home -->
+  <div id="screen-home" class="screen active">
+    <div class="hero">
+      <i class="ti ti-atom hero-icon" aria-hidden="true"></i>
+      <h1>Element flashcards</h1>
+      <p>Pick a study mode to get started</p>
+    </div>
+    <div class="mode-grid">
+      <button class="mode-card" onclick="startMode('symbol-to-name')">
+        <i class="ti ti-eye mode-icon" aria-hidden="true"></i>
+        <div class="mode-info">
+          <div class="mode-title">Symbol → name</div>
+          <div class="mode-desc">See the symbol, type the element name</div>
+        </div>
+        <i class="ti ti-chevron-right mode-arrow" aria-hidden="true"></i>
+      </button>
+      <button class="mode-card" onclick="startMode('name-to-symbol')">
+        <i class="ti ti-abc mode-icon" aria-hidden="true"></i>
+        <div class="mode-info">
+          <div class="mode-title">Name → symbol</div>
+          <div class="mode-desc">See the element name, type the symbol</div>
+        </div>
+        <i class="ti ti-chevron-right mode-arrow" aria-hidden="true"></i>
+      </button>
+      <button class="mode-card" onclick="startMode('mixed')">
+        <i class="ti ti-arrows-shuffle mode-icon" aria-hidden="true"></i>
+        <div class="mode-info">
+          <div class="mode-title">Mixed</div>
+          <div class="mode-desc">Both directions, randomly shuffled</div>
+        </div>
+        <i class="ti ti-chevron-right mode-arrow" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Quiz -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <button class="back-btn" onclick="goHome()" aria-label="Back to mode select">
+        <i class="ti ti-arrow-left" aria-hidden="true"></i>
+      </button>
+      <div class="progress-wrap">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+        <div class="progress-label" id="progress-label">1 of 118</div>
+      </div>
+    </div>
+    <div class="fc-body">
+      <div class="card">
+        <div class="card-label" id="card-label">What is the element name?</div>
+        <div class="card-main" id="card-main">H</div>
+      </div>
+      <div class="answer-row">
+        <input class="answer-input" id="answer-input" type="text"
+          placeholder="Type your answer..."
+          autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        <button class="submit-btn" id="submit-btn" onclick="checkAnswer()">Check</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+      <button class="next-btn" id="next-btn" onclick="nextCard()">
+        Next <i class="ti ti-arrow-right" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div id="screen-result" class="screen">
+    <div class="result-body">
+      <i class="ti ti-trophy result-icon" aria-hidden="true"></i>
+      <div class="score-big" id="score-big">0/0</div>
+      <div class="score-label">correct answers</div>
+      <div class="score-pct" id="score-pct">0%</div>
+      <div class="score-msg" id="score-msg"></div>
+      <div class="result-actions">
+        <button class="restart-btn" onclick="restartSameMode()">
+          <i class="ti ti-refresh" aria-hidden="true"></i> Study again
+        </button>
+        <button class="restart-btn" onclick="goHome()">
+          <i class="ti ti-home" aria-hidden="true"></i> Choose a different mode
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+const ELEMENTS = [
+  ["H","Hydrogen"],["He","Helium"],["Li","Lithium"],["Be","Beryllium"],["B","Boron"],
+  ["C","Carbon"],["N","Nitrogen"],["O","Oxygen"],["F","Fluorine"],["Ne","Neon"],
+  ["Na","Sodium"],["Mg","Magnesium"],["Al","Aluminum"],["Si","Silicon"],["P","Phosphorus"],
+  ["S","Sulfur"],["Cl","Chlorine"],["Ar","Argon"],["K","Potassium"],["Ca","Calcium"],
+  ["Sc","Scandium"],["Ti","Titanium"],["V","Vanadium"],["Cr","Chromium"],["Mn","Manganese"],
+  ["Fe","Iron"],["Co","Cobalt"],["Ni","Nickel"],["Cu","Copper"],["Zn","Zinc"],
+  ["Ga","Gallium"],["Ge","Germanium"],["As","Arsenic"],["Se","Selenium"],["Br","Bromine"],
+  ["Kr","Krypton"],["Rb","Rubidium"],["Sr","Strontium"],["Y","Yttrium"],["Zr","Zirconium"],
+  ["Nb","Niobium"],["Mo","Molybdenum"],["Tc","Technetium"],["Ru","Ruthenium"],["Rh","Rhodium"],
+  ["Pd","Palladium"],["Ag","Silver"],["Cd","Cadmium"],["In","Indium"],["Sn","Tin"],
+  ["Sb","Antimony"],["Te","Tellurium"],["I","Iodine"],["Xe","Xenon"],["Cs","Cesium"],
+  ["Ba","Barium"],["La","Lanthanum"],["Ce","Cerium"],["Pr","Praseodymium"],["Nd","Neodymium"],
+  ["Pm","Promethium"],["Sm","Samarium"],["Eu","Europium"],["Gd","Gadolinium"],["Tb","Terbium"],
+  ["Dy","Dysprosium"],["Ho","Holmium"],["Er","Erbium"],["Tm","Thulium"],["Yb","Ytterbium"],
+  ["Lu","Lutetium"],["Hf","Hafnium"],["Ta","Tantalum"],["W","Tungsten"],["Re","Rhenium"],
+  ["Os","Osmium"],["Ir","Iridium"],["Pt","Platinum"],["Au","Gold"],["Hg","Mercury"],
+  ["Tl","Thallium"],["Pb","Lead"],["Bi","Bismuth"],["Po","Polonium"],["At","Astatine"],
+  ["Rn","Radon"],["Fr","Francium"],["Ra","Radium"],["Ac","Actinium"],["Th","Thorium"],
+  ["Pa","Protactinium"],["U","Uranium"],["Np","Neptunium"],["Pu","Plutonium"],["Am","Americium"],
+  ["Cm","Curium"],["Bk","Berkelium"],["Cf","Californium"],["Es","Einsteinium"],["Fm","Fermium"],
+  ["Md","Mendelevium"],["No","Nobelium"],["Lr","Lawrencium"],["Rf","Rutherfordium"],["Db","Dubnium"],
+  ["Sg","Seaborgium"],["Bh","Bohrium"],["Hs","Hassium"],["Mt","Meitnerium"],["Ds","Darmstadtium"],
+  ["Rg","Roentgenium"],["Cn","Copernicium"],["Nh","Nihonium"],["Fl","Flerovium"],["Mc","Moscovium"],
+  ["Lv","Livermorium"],["Ts","Tennessine"],["Og","Oganesson"]
+];
+
+let deck = [], current = 0, score = 0, currentMode = 'symbol-to-name', answered = false;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goHome() { show('screen-home'); }
+
+function startMode(m) {
+  currentMode = m;
+  deck = shuffle(ELEMENTS).map(([sym, name]) => {
+    let dir = m === 'mixed' ? (Math.random() < 0.5 ? 'symbol-to-name' : 'name-to-symbol') : m;
+    return { sym, name, dir };
+  });
+  current = 0; score = 0;
+  show('screen-quiz');
+  loadCard();
+}
+
+function restartSameMode() { startMode(currentMode); }
+
+function loadCard() {
+  answered = false;
+  const input = document.getElementById('answer-input');
+  const feedback = document.getElementById('feedback');
+  const nextBtn = document.getElementById('next-btn');
+  const submitBtn = document.getElementById('submit-btn');
+
+  input.value = '';
+  input.className = 'answer-input';
+  feedback.className = 'feedback';
+  feedback.innerHTML = '';
+  nextBtn.style.display = 'none';
+  submitBtn.style.display = '';
+
+  const card = deck[current];
+  const total = deck.length;
+  document.getElementById('progress-fill').style.width = Math.round((current / total) * 100) + '%';
+  document.getElementById('progress-label').textContent = (current + 1) + ' of ' + total;
+
+  if (card.dir === 'symbol-to-name') {
+    document.getElementById('card-label').textContent = 'What is the element name?';
+    document.getElementById('card-main').textContent = card.sym;
+    input.placeholder = 'Type the element name...';
+  } else {
+    document.getElementById('card-label').textContent = 'What is the symbol?';
+    document.getElementById('card-main').textContent = card.name;
+    input.placeholder = 'Type the symbol...';
+  }
+  setTimeout(() => input.focus(), 50);
+}
+
+function checkAnswer() {
+  if (answered) return;
+  const input = document.getElementById('answer-input');
+  const feedback = document.getElementById('feedback');
+  const nextBtn = document.getElementById('next-btn');
+  const submitBtn = document.getElementById('submit-btn');
+  const card = deck[current];
+  const userAns = input.value.trim();
+  if (!userAns) return;
+
+  const correct = card.dir === 'symbol-to-name' ? card.name : card.sym;
+  const isCorrect = userAns.toLowerCase() === correct.toLowerCase();
+
+  answered = true;
+  submitBtn.style.display = 'none';
+  nextBtn.style.display = 'flex';
+
+  if (isCorrect) {
+    score++;
+    input.className = 'answer-input correct';
+    feedback.className = 'feedback correct';
+    feedback.innerHTML = '<i class="ti ti-circle-check" aria-hidden="true"></i> Correct!';
+  } else {
+    input.className = 'answer-input wrong';
+    feedback.className = 'feedback wrong';
+    feedback.innerHTML = '<i class="ti ti-circle-x" aria-hidden="true"></i> The answer is <strong>' + correct + '</strong>';
+  }
+
+  const isLast = current === deck.length - 1;
+  nextBtn.innerHTML = isLast
+    ? 'See results <i class="ti ti-trophy" aria-hidden="true"></i>'
+    : 'Next <i class="ti ti-arrow-right" aria-hidden="true"></i>';
+}
+
+function nextCard() {
+  current++;
+  if (current >= deck.length) showResults();
+  else loadCard();
+}
+
+function showResults() {
+  const total = deck.length;
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('score-big').textContent = score + '/' + total;
+  document.getElementById('score-pct').textContent = pct + '%';
+  let msg = pct === 100 ? 'Perfect score! You crushed it!'
+    : pct >= 80 ? 'Great job! Almost there!'
+    : pct >= 60 ? 'Good effort! Keep practicing!'
+    : pct >= 40 ? "Keep going, you're getting it!"
+    : "Keep studying, you've got this!";
+  document.getElementById('score-msg').textContent = msg;
+  show('screen-result');
+}
+
+document.getElementById('answer-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') { if (!answered) checkAnswer(); else nextCard(); }
+});
+</script>
+</body>
+</html>
